@@ -277,7 +277,7 @@ class StructOrUnionMeta(_CDataMeta):
             bo = byteorder[sys.byteorder]
         flds = []
         cum_size = 0
-        for name, obj in self._fields_:
+        for name, obj, *_ in self._fields_:
             offset = self._ffistruct_.fieldoffset(name)
             _append_padding(flds, offset - cum_size)
             flds.append(obj._getformat())
@@ -289,7 +289,7 @@ class StructOrUnionMeta(_CDataMeta):
         return 'T{' + ''.join(flds) + '}'
 
     def _has_pointer(self):
-        for fieldname, typ in self._fields_:
+        for fieldname, typ, *_ in self._fields_:
             if typ._is_pointer_like() or typ._has_pointer():
                 return True
         return False
